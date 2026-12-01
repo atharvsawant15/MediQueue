@@ -1,12 +1,7 @@
 package com.mediqueue.service;
 
-import com.mediqueue.entity.Appointment;
-import com.mediqueue.entity.AppointmentStatus;
-import com.mediqueue.entity.Doctor;
-import com.mediqueue.entity.Patient;
-import com.mediqueue.repository.AppointmentRepository;
-import com.mediqueue.repository.DoctorRepository;
-import com.mediqueue.repository.PatientRepository;
+import com.mediqueue.entity.*;
+import com.mediqueue.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,20 +13,25 @@ public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final PatientRepository patientRepository;
     private final DoctorRepository doctorRepository;
+    private final QueueService queueService;
 
     public AppointmentService(
             AppointmentRepository appointmentRepository,
             PatientRepository patientRepository,
-            DoctorRepository doctorRepository) {
+            DoctorRepository doctorRepository,
+            QueueService queueService) {
+
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;
+        this.queueService = queueService;
     }
 
     @Transactional
-    public Appointment bookAppointment(Appointment appointment,
-                                       Long patientId,
-                                       Long doctorId) {
+    public Appointment bookAppointment(
+            Appointment appointment,
+            Long patientId,
+            Long doctorId) {
 
         Patient patient = patientRepository.findById(patientId)
                 .orElseThrow(() ->
@@ -43,19 +43,26 @@ public class AppointmentService {
 
         appointment.setPatient(patient);
         appointment.setDoctor(doctor);
-
         appointment.setAppointmentNumber(generateAppointmentNumber());
         appointment.setStatus(AppointmentStatus.BOOKED);
 
-        return appointmentRepository.save(appointment);
+        Appointment saved =
+                appointmentRepository.save(appointment);
+
+        // Automatically generate the queue token
+        queueService.generateToken(saved.getId());
+
+        return saved;
     }
 
     private String generateAppointmentNumber() {
+
         String appointmentNumber;
 
         do {
             long number = System.currentTimeMillis() % 90000 + 10000;
             appointmentNumber = "MQA" + number;
+
         } while (appointmentRepository
                 .existsByAppointmentNumber(appointmentNumber));
 
@@ -74,8 +81,9 @@ public class AppointmentService {
     }
 
     @Transactional
-    public void updateAppointmentStatus(Long id,
-                                        AppointmentStatus status) {
+    public void updateAppointmentStatus(
+            Long id, AppointmentStatus status) {
+
         Appointment appointment = getAppointmentById(id);
         appointment.setStatus(status);
         appointmentRepository.save(appointment);
@@ -85,7 +93,8 @@ public class AppointmentService {
         return appointmentRepository.count();
     }
 
-    public long getAppointmentCountByStatus(AppointmentStatus status) {
+    public long getAppointmentCountByStatus(
+            AppointmentStatus status) {
         return appointmentRepository.countByStatus(status);
     }
 }

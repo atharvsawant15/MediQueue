@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:fragment="head">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+      :root {
+          --primary: #0f766e;
+          --primary-dark: #115e59;
+          --sidebar: #123b3a;
+          --sidebar-hover: #205653;
+          --background: #f5f8fa;
+      }
+
+      body {
+          margin: 0;
+          background: var(--background);
+          font-family: 'Segoe UI', Arial, sans-serif;
+      }
+
+      .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 250px;
+          height: 100vh;
+          background: var(--sidebar);
+          color: white;
+          padding: 25px 16px;
+          z-index: 1000;
+          overflow-y: auto;
+      }
+
+      .brand {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 5px 12px 30px;
+      }
+
+      .brand-icon {
+          width: 43px;
+          height: 43px;
+          background: #14b8a6;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 23px;
+      }
+
+      .brand h4 {
+          font-weight: 750;
+          margin: 0;
+      }
+
+      .brand small {
+          color: #a7d6d0;
+          font-size: 11px;
+      }
+
+      .sidebar-label {
+          color: #8fb9b4;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+          padding: 15px 13px 10px;
+      }
+
+      .sidebar a {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          color: #d4e7e4;
+          text-decoration: none;
+          padding: 12px 14px;
+          margin-bottom: 5px;
+          border-radius: 9px;
+          font-size: 14px;
+          transition: .2s;
+      }
+
+      .sidebar a:hover,
+      .sidebar a.active {
+          background: var(--sidebar-hover);
+          color: white;
+      }
+
+      .sidebar a.active {
+          border-left: 3px solid #2dd4bf;
+      }
+
+      .sidebar a i {
+          font-size: 18px;
+      }
+
+      .sidebar-bottom {
+          margin-top: 35px;
+          padding: 16px;
+          background: rgba(255,255,255,.07);
+          border-radius: 12px;
+      }
+
+      .sidebar-bottom p {
+          font-size: 12px;
+          color: #b9d4d0;
+          margin-bottom: 5px;
+      }
+
+      .sidebar-bottom strong {
+          font-size: 13px;
+      }
+
+      .main-content {
+          margin-left: 250px;
+          padding: 30px 32px 35px;
+      }
+
+      @media (max-width: 991px) {
+          .sidebar {
+              position: relative;
+              width: 100%;
+              height: auto;
+              padding: 15px;
+          }
+
+          .brand {
+              padding-bottom: 12px;
+          }
+
+          .sidebar-label,
+          .sidebar-bottom {
+              display: none;
+          }
+
+          .sidebar nav {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 5px;
+          }
+
+          .sidebar a {
+              margin: 0;
+              padding: 9px 12px;
+          }
+
+          .main-content {
+              margin-left: 0;
+              padding: 20px 18px 25px;
+          }
+      }
+    </style>
+  </th:block>
+</head>
+<body>
+
+<aside class="sidebar" th:fragment="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <i class="bi bi-hospital"></i>
+    </div>
+
+    <div>
+      <h4>MediQueue</h4>
+      <small>HOSPITAL MANAGEMENT</small>
+    </div>
+  </div>
+
+  <div class="sidebar-label">MAIN MENU</div>
+
+  <nav>
+    <a th:href="@{/}">
+      <i class="bi bi-grid-1x2-fill"></i>
+      Dashboard
+    </a>
+
+    <a th:href="@{/patients}">
+      <i class="bi bi-people"></i>
+      Patients
+    </a>
+
+    <a th:href="@{/doctors}">
+      <i class="bi bi-person-badge"></i>
+      Doctors
+    </a>
+
+    <a th:href="@{/appointments}">
+      <i class="bi bi-calendar2-check"></i>
+      Appointments
+    </a>
+
+    <a th:href="@{/queue}">
+      <i class="bi bi-list-ol"></i>
+      Queue Management
+    </a>
+  </nav>
+
+  <div class="sidebar-label">QUICK ACTIONS</div>
+
+  <nav>
+    <a th:href="@{/patients/register}">
+      <i class="bi bi-person-plus"></i>
+      Register Patient
+    </a>
+
+    <a th:href="@{/doctors/register}">
+      <i class="bi bi-person-add"></i>
+      Register Doctor
+    </a>
+
+    <a th:href="@{/appointments/new}">
+      <i class="bi bi-calendar-plus"></i>
+      Book Appointment
+    </a>
+
+    <a th:href="@{/medical-records}">
+      <i class="bi bi-file-medical"></i>
+      Medical Records
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <p>
+      <i class="bi bi-shield-check me-2"></i>
+      System Status
+    </p>
+
+    <strong>
+      <i class="bi bi-circle-fill text-success me-2"
+         style="font-size:8px"></i>
+      All Systems Operational
+    </strong>
+  </div>
+
+</aside>
+
+</body>
+</html>
