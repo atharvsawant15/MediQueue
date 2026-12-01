@@ -604,6 +604,12 @@
             Book Appointment
         </a>
 
+        <!-- NEW: MEDICAL RECORDS LINK -->
+        <a th:href="@{/medical-records}">
+            <i class="bi bi-file-medical"></i>
+            Medical Records
+        </a>
+
     </nav>
 
     <div class="sidebar-bottom">
@@ -1015,7 +1021,9 @@
 
         <div class="row g-3">
 
-            <div class="col-md-4">
+            <!-- PATIENT MANAGEMENT -->
+
+            <div class="col-md-6 col-xl-3">
 
                 <div class="quick-card">
 
@@ -1037,7 +1045,9 @@
             </div>
 
 
-            <div class="col-md-4">
+            <!-- DOCTOR MANAGEMENT -->
+
+            <div class="col-md-6 col-xl-3">
 
                 <div class="quick-card">
 
@@ -1059,7 +1069,9 @@
             </div>
 
 
-            <div class="col-md-4">
+            <!-- APPOINTMENT MANAGEMENT -->
+
+            <div class="col-md-6 col-xl-3">
 
                 <div class="quick-card">
 
@@ -1073,6 +1085,30 @@
 
                     <a th:href="@{/appointments}">
                         Manage Appointments
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW: MEDICAL RECORDS -->
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="quick-card">
+
+                    <i class="bi bi-file-medical-fill"></i>
+
+                    <h6>Medical Records</h6>
+
+                    <p>
+                        Add diagnoses, treatments and view patient medical history.
+                    </p>
+
+                    <a th:href="@{/medical-records}">
+                        Manage Medical Records
                         <i class="bi bi-arrow-right ms-1"></i>
                     </a>
 
